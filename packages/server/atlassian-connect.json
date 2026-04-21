@@ -1,0 +1,27 @@
+{
+  "key": "qahive-jira-connect",
+  "name": "QaHive — Test Case Management",
+  "description": "Execute and manage test cases directly in Jira, powered by QaHive",
+  "vendor": {
+    "name": "QaHive",
+    "url": "https://qahive.dev"
+  },
+  "baseUrl": "{{BASE_URL}}",
+  "authentication": {
+    "type": "none"
+  },
+  "scopes": ["READ", "WRITE"],
+  "lifecycle": {
+    "installed": "/atlassian/installed"
+  },
+  "modules": {
+    "jiraProjectPages": [
+      {
+        "key": "qahive-tests",
+        "name": { "value": "QaHive Tests" },
+        "url": "/jira/connect-embed?page=cases&jiraProject={project.key}",
+        "weight": 100
+      }
+    ]
+  }
+}

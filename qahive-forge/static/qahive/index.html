@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QaHive</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="header">
+    <div>
+      <h2>🐝 QaHive — Test Management</h2>
+      <p>View test progress or open QaHive to manage test cases and executions.</p>
+    </div>
+    <button id="open-btn" class="btn-primary" data-page="dashboard">▶ Open QaHive</button>
+  </div>
+
+  <div id="stats" class="stats">
+    <div class="stat-card"><div class="stat-label">Loading...</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Quick Links — open in new tab</div>
+    <div class="link-grid">
+      <button class="link-card" data-page="cases">📋 Test Cases</button>
+      <button class="link-card" data-page="plans">📑 Test Plans</button>
+      <button class="link-card" data-page="executions">🚀 Executions</button>
+      <button class="link-card" data-page="dashboard">📊 Dashboard</button>
+    </div>
+  </div>
+
+  <div id="recent" class="section" hidden>
+    <div class="section-title">Recent Executions</div>
+    <div id="recent-list"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

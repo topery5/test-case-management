@@ -1,0 +1,34 @@
+app:
+  id: ari:cloud:ecosystem::app/c868d84a-5672-48a0-bb98-f986a18eb947
+  runtime:
+    name: nodejs20.x
+
+modules:
+  jira:globalPage:
+    - key: qahive-tests
+      resource: qahive-ui
+      title: QaHive Tests
+      route: qahive
+  function:
+    - key: resolver
+      handler: index.handler
+
+resources:
+  - key: qahive-ui
+    path: static/qahive
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  external:
+    frames:
+      - https://71eb-103-118-102-210.ngrok-free.app
+      - https://*.ngrok-free.app
+    fetch:
+      client:
+        - https://71eb-103-118-102-210.ngrok-free.app
+        - https://*.ngrok-free.app
+      backend:
+        - https://71eb-103-118-102-210.ngrok-free.app
+        - https://*.ngrok-free.app

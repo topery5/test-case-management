@@ -1,0 +1,21 @@
+{
+  "name": "test-case-management",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "dev:server": "cd packages/server && npm run dev",
+    "dev:client": "cd packages/client && npm run dev",
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "forge:sync": "node scripts/forge-sync.js",
+    "install:all": "npm install && cd packages/server && npm install && cd ../client && npm install",
+    "migrate": "cd packages/server && npm run migrate",
+    "seed": "cd packages/server && npm run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

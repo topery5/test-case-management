@@ -1,0 +1,70 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: tcm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-testcasedb}
+      POSTGRES_USER: ${DB_USER:-tcm_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-tcm_secret}
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USER:-tcm_user}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: tcm_redis
+    restart: unless-stopped
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+  server:
+    build:
+      context: ./packages/server
+      dockerfile: Dockerfile.dev
+    container_name: tcm_server
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://${DB_USER:-tcm_user}:${DB_PASSWORD:-tcm_secret}@postgres:5432/${DB_NAME:-testcasedb}
+      JWT_SECRET: ${JWT_SECRET:-supersecretjwtkey}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-supersecretrefreshkey}
+      PORT: 5000
+    ports:
+      - '5000:5000'
+    volumes:
+      - ./packages/server:/app
+      - /app/node_modules
+    command: npm run dev
+
+  client:
+    build:
+      context: ./packages/client
+      dockerfile: Dockerfile.dev
+    container_name: tcm_client
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+    ports:
+      - '3000:3000'
+    volumes:
+      - ./packages/client:/app
+      - /app/node_modules
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:
